@@ -6,8 +6,12 @@
       "vmx": "D:\\VM\\windows 10\\Windows 10 x64.vmx"
     },
     "winserver2022": {
-      "displayName": "Windows Server 2022 (hardening target - server)",
-      "vmx": "D:\\VM\\Windows Server 2022.vmx"
+      "displayName": "Windows Server 2022 (hardening target - server) - baseline snapshot taken AFTER hardening, not before",
+      "vmx": "D:\\VM\\windows server 22\\Windows Server 2022.vmx"
+    },
+    "winserver2022-old-locked-out": {
+      "displayName": "Original Windows Server 2022 (locked out, password unknown) - abandoned, kept only in case needed later",
+      "vmx": "D:\\VM\\New folder\\Windows Server 2022.vmx"
     },
     "kali": {
       "displayName": "Kali (auditor / scanner - not hardened)",
