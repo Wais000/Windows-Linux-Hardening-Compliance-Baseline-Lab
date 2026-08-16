@@ -1,0 +1,21 @@
+{
+  "vmrunPath": "C:\\Program Files (x86)\\VMware\\VMware Workstation\\vmrun.exe",
+  "vms": {
+    "win10": {
+      "displayName": "Windows 10 (hardening target - workstation)",
+      "vmx": "D:\\VM\\windows 10\\Windows 10 x64.vmx"
+    },
+    "winserver2022": {
+      "displayName": "Windows Server 2022 (hardening target - server)",
+      "vmx": "D:\\VM\\Windows Server 2022.vmx"
+    },
+    "kali": {
+      "displayName": "Kali (auditor / scanner - not hardened)",
+      "vmx": "C:\\Users\\PC\\Documents\\Virtual Machines\\Kali\\Kali.vmx"
+    },
+    "linux-target": {
+      "displayName": "Ubuntu/Debian Server (hardening target - Linux) - CREATE THIS VM FIRST, then fill in its .vmx path below",
+      "vmx": "REPLACE_ME_AFTER_CREATING_THE_VM"
+    }
+  }
+}
