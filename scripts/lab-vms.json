@@ -11,11 +11,11 @@
     },
     "kali": {
       "displayName": "Kali (auditor / scanner - not hardened)",
-      "vmx": "C:\\Users\\PC\\Documents\\Virtual Machines\\Kali\\Kali.vmx"
+      "vmx": "D:\\VM\\Kali\\Kali.vmx"
     },
     "linux-target": {
-      "displayName": "Ubuntu/Debian Server (hardening target - Linux) - CREATE THIS VM FIRST, then fill in its .vmx path below",
-      "vmx": "REPLACE_ME_AFTER_CREATING_THE_VM"
+      "displayName": "Ubuntu Server (hardening target - Linux) - IP 192.168.192.130 (DHCP, may change on reboot)",
+      "vmx": "D:\\VM\\Ubuntu 64-bit\\Ubuntu 64-bit.vmx"
     }
   }
 }
