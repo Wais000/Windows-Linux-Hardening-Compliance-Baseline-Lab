@@ -24,6 +24,8 @@ scan/scoring, and Microsoft SCT's Windows Server 2022 Member Server baseline
 
 Same as Module 02 step 2 - save to `C:\evidence\03-winserver2022-hardening\before\`.
 
+📸 **Screenshot now:** the CIS-CAT Lite "before" summary score.
+
 ## 4. Apply hardening
 
 Same two options as Module 02 (SCT baseline import, or manual via
@@ -36,9 +38,15 @@ they're commonly asked about in interviews:
 - **RDP hardening** if RDP is enabled - NLA required, restrict `Remote Desktop Users` group membership.
 - **Audit policy / event log sizing** - servers should retain more log history than a workstation baseline; note where you deviated from the default CIS number and why (log disk space is a legitimate constraint to document).
 
+📸 **Screenshot each server-specific control above as you apply it**
+(firewall rules, SMBv1 removal confirmation, disabled service list, RDP/NLA
+setting) into `before\manual-controls\` - same reasoning as Module 02.
+
 ## 5. Post-hardening scan (after)
 
 Same as Module 02 - save to `C:\evidence\03-winserver2022-hardening\after\`.
+
+📸 **Screenshot now:** the "after" CIS-CAT Lite score, next to the "before" one.
 
 ## 6. Functional sanity check
 
@@ -48,5 +56,9 @@ It's common for aggressive firewall/service changes to break exactly the
 thing you need later - check this before wrapping up, not after.
 
 ## 7. Wrap up
+
+⚠️ **Before you revert:** confirm every screenshot from this module is
+actually saved under `C:\evidence\03-winserver2022-hardening\` inside the
+VM - reverting deletes anything left behind.
 
 `Save-LabEvidence` then `Restore-LabBaseline`, same pattern as every module.

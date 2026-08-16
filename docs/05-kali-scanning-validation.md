@@ -20,6 +20,10 @@ nmap -sV -sC -p- <target-ip> -oN evidence-<target>-<before|after>.txt
 checks); `-p-` scans all 65535 ports so a hardening pass that closes ports is
 actually visible in the diff.
 
+📸 **Screenshot each run** (terminal output showing open ports/services) for
+every target, both before and after - six screenshots total (3 targets x
+before/after) is the core evidence set for this module.
+
 ## 2. Authenticated vulnerability scan (optional, stronger evidence)
 
 If you want a proper vulnerability scanner rather than just nmap:
@@ -27,6 +31,11 @@ If you want a proper vulnerability scanner rather than just nmap:
   container; can be pointed at the Windows/Linux targets with credentials
   for authenticated scans (catches missing patches, weak configs nmap won't).
 - Simpler alternative: `nmap --script vuln` for a lighter, unauthenticated pass.
+
+📸 **Screenshot the OpenVAS/Greenbone results dashboard** (severity
+breakdown) for before and after, if you use it - this is the strongest
+single image for a LinkedIn post since it reads as a "real" vuln scanner
+result, not just a terminal.
 
 ## 3. Linux-specific remote check
 
