@@ -31,15 +31,25 @@ on why Kali is the scanner rather than a hardening target.
 | Before | 78.0 / 344.0 = **22.67%** |
 | After | 201.0 / 344.0 = **58.43%** |
 
+| Before (22.67%) | After (58.43%) |
+|---|---|
+| ![Win10 before](docs/screenshots/win10-before-22pct.png) | ![Win10 after](docs/screenshots/win10-after-58pct.png) |
+
 Hardening applied via the Microsoft Security Compliance Toolkit's Windows 10
-baseline, imported as local policy with `LGPO.exe`. One expected exception: the
+baseline, imported as local policy with `LGPO.exe`:
+
+![LGPO import applying the Windows 10 baseline](docs/screenshots/win10-lgpo-apply.png)
+
+One expected exception: the
 Device Guard/Credential Guard component failed to fully apply, since it requires
 Virtualization-Based Security, which isn't available without nested
 virtualization inside this VM — a known, explainable environmental limitation,
 not a hardening gap. Functional check after hardening: VM booted, logged in, and
 basic apps (browser, File Explorer) worked normally.
 
-Evidence: [evidence/02-win10-hardening/](evidence/02-win10-hardening/)
+Full CIS-CAT HTML reports and additional screenshots (kept out of the repo as
+raw evidence, see [evidence/](evidence/) locally): the reports referenced in
+`evidence/02-win10-hardening/` on the machine this lab was run on.
 
 ### Windows Server 2022 (Microsoft Security Compliance Toolkit, Member Server profile)
 
@@ -48,20 +58,28 @@ Evidence: [evidence/02-win10-hardening/](evidence/02-win10-hardening/)
 | Before | **41** |
 | After | **4** (all pre-existing conflicts *within* the baseline itself — different GPOs disagreeing on the same setting, not a hardening failure) |
 
+**Before** (41 policy deviations from baseline):
+![Windows Server 2022 before - 41 differences](docs/screenshots/winserver2022-before-41-diffs.png)
+
+**After** (filtered to the 4 remaining CONFLICT rows only):
+![Windows Server 2022 after - 4 conflicts only](docs/screenshots/winserver2022-after-4-conflicts.png)
+
 Since CIS-CAT Lite's free tier doesn't include a Windows Server benchmark,
 Microsoft's own **Policy Analyzer** was used instead — arguably a better fit,
 since it directly compares live system policy against the SCT baseline GPOs used
 for hardening. Domain Controller–specific GPOs were deliberately excluded since
 this is a standalone (non-AD) server. Functional check: the hardening's
 application-restriction policy blocked the Photos viewer and browser access —
-both intentional, expected behavior for a hardened server, not a break.
+both intentional, expected behavior for a hardened server, not a break:
+
+![Application control policy blocking an app, as intended](docs/screenshots/winserver2022-app-control-working.png)
 
 One caveat for transparency: this VM had to be recreated mid-module after the
 original VM's password was lost, so its "clean baseline" snapshot was taken
 *after* hardening rather than before — there's no pristine pre-hardening
 snapshot for this specific VM going forward.
 
-Evidence: [evidence/03-winserver2022-hardening/](evidence/03-winserver2022-hardening/)
+Full screenshot set kept locally in `evidence/03-winserver2022-hardening/`.
 
 ### Ubuntu Server (Lynis hardening index)
 
@@ -82,7 +100,10 @@ available headroom for a hardening pass is naturally smaller than on a stock
 Windows install. Functional check: SSH access (used throughout this module)
 continued working normally after every change.
 
-Evidence: [evidence/04-linux-hardening/](evidence/04-linux-hardening/)
+Raw Lynis report data (before/after):
+[docs/scan-results/lynis-before-report.dat](docs/scan-results/lynis-before-report.dat) ·
+[docs/scan-results/lynis-after-report.dat](docs/scan-results/lynis-after-report.dat)
+(look for the `hardening_index=` line in each — 62 before, 69 after)
 
 ## Independent validation (from Kali)
 
@@ -106,7 +127,10 @@ their unhardened baseline. The authoritative before/after hardening evidence
 is the CIS-CAT/Policy Analyzer/Lynis scoring above, which was captured
 correctly at the right time in each of its own module.
 
-Evidence: [evidence/kali-scans/](evidence/kali-scans/)
+Full nmap output:
+[docs/scan-results/win10-unhardened.txt](docs/scan-results/win10-unhardened.txt) ·
+[docs/scan-results/winserver2022-hardened.txt](docs/scan-results/winserver2022-hardened.txt) ·
+[docs/scan-results/linux-unhardened.txt](docs/scan-results/linux-unhardened.txt)
 
 ## Lessons learned
 

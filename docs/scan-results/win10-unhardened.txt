@@ -1,0 +1,19 @@
+# nmap -sV -sC -p- 192.168.192.133 -oN win10-unhardened.txt
+# Target: Windows 10 (win10) - currently reverted to unhardened/clean baseline state
+# Scanned from Kali (192.168.192.131) on 2026-08-16
+
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-08-16 19:41 -0400
+Nmap scan report for 192.168.192.133
+Host is up (0.00070s latency).
+Not shown: 65532 filtered tcp ports (no-response)
+PORT     STATE SERVICE    VERSION
+5040/tcp open  unknown
+5357/tcp open  http       Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+|_http-server-header: Microsoft-HTTPAPI/2.0
+|_http-title: Service Unavailable
+7680/tcp open  pando-pub?
+MAC Address: 00:0C:29:0C:FF:CE (VMware)
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 313.88 seconds

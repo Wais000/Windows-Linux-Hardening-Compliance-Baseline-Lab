@@ -1,0 +1,14 @@
+# nmap -sV -sC -p- 192.168.192.130 -oN linux-unhardened.txt
+# Target: Ubuntu Server (linux-target) - currently reverted to pre-lab baseline
+# (baseline predates even the OpenSSH server install, so 0 open ports is expected/correct)
+# Scanned from Kali (192.168.192.131) on 2026-08-16
+
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-08-16 20:19 -0400
+Nmap scan report for 192.168.192.130
+Host is up (0.00088s latency).
+All 65535 scanned ports on 192.168.192.130 are in ignored states.
+Not shown: 65535 closed tcp ports (reset)
+MAC Address: 00:0C:29:DB:CE:04 (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 8.95 seconds
